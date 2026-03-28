@@ -1,0 +1,141 @@
+/* Reset Pico's default body max-width for the narrow panel */
+body {
+  padding: 0;
+  max-width: none;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.6rem 0.9rem;
+  background: var(--pico-background-color);
+  border-bottom: 1px solid var(--pico-muted-border-color);
+}
+
+.logo {
+  font-weight: bold;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+header button {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  white-space: nowrap;
+}
+
+main {
+  padding: 0.75rem;
+}
+
+fieldset {
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+  padding: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+legend {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--pico-muted-color);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 0 0.35rem;
+}
+
+.hint {
+  font-weight: normal;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+label {
+  font-size: 0.82rem;
+  margin-bottom: 0.5rem;
+}
+
+input, select, textarea {
+  font-size: 0.88rem;
+  margin-top: 0.2rem;
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.form-actions button {
+  flex: 1;
+}
+
+#status-msg {
+  min-height: 1.4em;
+  font-size: 0.82rem;
+  text-align: center;
+  margin-top: 0.4rem;
+}
+
+#status-msg.success { color: var(--pico-color-green-550); }
+#status-msg.error   { color: var(--pico-color-red-550); }
+
+/* Settings */
+#settings-panel {
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--pico-muted-border-color);
+  padding-top: 0.5rem;
+}
+
+#settings-panel summary {
+  font-size: 0.8rem;
+  color: var(--pico-muted-color);
+  cursor: pointer;
+  user-select: none;
+  list-style: none;
+  padding: 0.25rem 0;
+}
+
+#settings-panel summary::-webkit-details-marker { display: none; }
+
+#settings-panel .settings-fields {
+  border: none;
+  padding: 0.5rem 0 0 0;
+  margin: 0;
+}
+
+#settings-panel .settings-fields legend {
+  font-size: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  margin-bottom: 0.3rem;
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  margin: 0;
+  width: auto;
+}

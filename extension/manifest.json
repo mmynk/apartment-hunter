@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Apartment Hunter",
+  "version": "0.1.0",
+  "description": "Compare Facebook Marketplace apartment listings without losing your mind.",
+  "permissions": [
+    "storage",
+    "tabs",
+    "activeTab",
+    "sidePanel"
+  ],
+  "action": {
+    "default_title": "Apartment Hunter"
+  },
+  "side_panel": {
+    "default_path": "side-panel/panel.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  }
+}

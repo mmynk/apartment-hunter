@@ -1,0 +1,453 @@
+/* ── Layout ──────────────────────────────────────────────────────────────── */
+
+header.container-fluid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--pico-muted-border-color);
+  position: sticky;
+  top: 0;
+  background: var(--pico-background-color);
+  z-index: 10;
+}
+
+.header-left {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.header-left h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+#search {
+  width: 200px;
+  margin: 0;
+}
+
+main.container-fluid {
+  padding: 1.5rem;
+}
+
+.muted {
+  color: var(--pico-muted-color);
+  font-size: 0.88rem;
+}
+
+/* ── Table ───────────────────────────────────────────────────────────────── */
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+#listings-table {
+  width: 100%;
+  white-space: nowrap;
+}
+
+#listings-table th[data-sort] {
+  cursor: pointer;
+  user-select: none;
+}
+
+#listings-table th[data-sort]:hover {
+  color: var(--pico-primary);
+}
+
+#listings-table th.sort-desc::after { content: ' ↓'; }
+#listings-table th.sort-asc::after  { content: ' ↑'; }
+
+.score-cell {
+  font-weight: 600;
+}
+
+.btn-delete,
+.btn-edit {
+  background: none;
+  border: 1px solid var(--pico-muted-border-color);
+  color: var(--pico-muted-color);
+  padding: 0.15rem 0.45rem;
+  font-size: 0.75rem;
+  border-radius: var(--pico-border-radius);
+  cursor: pointer;
+  line-height: 1;
+}
+
+.btn-edit:hover {
+  border-color: var(--pico-primary);
+  color: var(--pico-primary);
+}
+
+.btn-delete:hover {
+  border-color: var(--pico-color-red-500);
+  color: var(--pico-color-red-500);
+}
+
+/* ── Cards ───────────────────────────────────────────────────────────────── */
+
+#cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.listing-card {
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.listing-card header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.listing-card header hgroup {
+  margin: 0;
+  min-width: 0;
+}
+
+.listing-card header hgroup h3 {
+  margin: 0;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.listing-card header hgroup p {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--pico-muted-color);
+}
+
+.price {
+  font-size: 1.05rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.price small {
+  font-size: 0.75rem;
+  font-weight: normal;
+  color: var(--pico-muted-color);
+}
+
+.card-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 0.9rem;
+}
+
+.stat {
+  font-size: 0.82rem;
+  display: flex;
+  gap: 0.25rem;
+  color: var(--pico-color);
+}
+
+.stat b {
+  color: var(--pico-muted-color);
+  font-weight: 500;
+}
+
+.stat.score {
+  font-weight: 700;
+  font-size: 1rem;
+  color: var(--pico-primary);
+}
+
+.stat.score small {
+  font-weight: normal;
+  font-size: 0.75rem;
+  color: var(--pico-muted-color);
+  align-self: flex-end;
+}
+
+.notes {
+  font-size: 0.8rem;
+  color: var(--pico-muted-color);
+  font-style: italic;
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.listing-card footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: auto;
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+.listing-card footer small {
+  color: var(--pico-muted-color);
+  font-size: 0.75rem;
+}
+
+/* ── Empty states ────────────────────────────────────────────────────────── */
+
+#empty-state, #no-results {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+#empty-state p {
+  margin-bottom: 0.25rem;
+}
+
+/* ── View toggle ─────────────────────────────────────────────────────────── */
+
+[role="group"] button.active {
+  background: var(--pico-primary);
+  color: var(--pico-primary-inverse);
+  border-color: var(--pico-primary);
+}
+
+/* ── AI view ─────────────────────────────────────────────────────────────── */
+
+#view-ai {
+  padding-top: 0.5rem;
+}
+
+#ai-setup {
+  max-width: 480px;
+}
+
+#ai-setup h2 {
+  margin-bottom: 0.25rem;
+}
+
+#ai-setup p {
+  font-size: 0.88rem;
+  color: var(--pico-muted-color);
+  margin-bottom: 1rem;
+}
+
+.ai-setup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.ai-setup-form label {
+  font-size: 0.88rem;
+}
+
+/* Two-column layout on wide screens */
+#ai-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  #ai-columns { grid-template-columns: 1fr; }
+}
+
+#ai-analysis-section h2,
+#ai-chat-section h2 {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.ai-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.ai-section-header h2 {
+  margin: 0;
+}
+
+.ai-header-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.ai-header-actions button {
+  font-size: 0.85rem;
+  padding: 0.3rem 0.75rem;
+}
+
+/* Analysis output */
+.ai-output {
+  min-height: 120px;
+  padding: 1rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  overflow-y: auto;
+  max-height: 60vh;
+}
+
+.ai-output h1, .ai-output h2 { font-size: 1rem; margin: 0.75rem 0 0.25rem; }
+.ai-output h3                 { font-size: 0.9rem; margin: 0.6rem 0 0.2rem; }
+.ai-output p                  { margin: 0.25rem 0; }
+.ai-output ul                 { margin: 0.25rem 0 0.25rem 1.25rem; padding: 0; }
+.ai-output li                 { margin-bottom: 0.2rem; }
+.ai-output code               { font-size: 0.85em; background: var(--pico-code-background-color); padding: 0.1em 0.3em; border-radius: 3px; }
+.ai-output br                 { display: block; content: ''; margin-top: 0.4rem; }
+
+.ai-placeholder {
+  color: var(--pico-muted-color);
+  font-style: italic;
+}
+
+.ai-error {
+  color: var(--pico-color-red-550);
+}
+
+/* Chat */
+#ai-chat-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+#ai-history {
+  min-height: 80px;
+  max-height: 55vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  border: 1px solid var(--pico-muted-border-color);
+  border-radius: var(--pico-border-radius);
+}
+
+.chat-msg {
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--pico-border-radius);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  max-width: 92%;
+}
+
+.chat-msg p    { margin: 0.2rem 0; }
+.chat-msg ul   { margin: 0.2rem 0 0.2rem 1.1rem; padding: 0; }
+.chat-msg li   { margin-bottom: 0.15rem; }
+.chat-msg code { font-size: 0.85em; }
+
+.chat-user {
+  align-self: flex-end;
+  background: var(--pico-primary);
+  color: var(--pico-primary-inverse);
+}
+
+.chat-assistant {
+  align-self: flex-start;
+  background: var(--pico-card-background-color, var(--pico-background-color));
+  border: 1px solid var(--pico-muted-border-color);
+}
+
+.ai-input-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.ai-input-row input {
+  flex: 1;
+  margin: 0;
+}
+
+.ai-input-row button {
+  flex-shrink: 0;
+}
+
+/* ── Card actions ────────────────────────────────────────────────────────── */
+
+.card-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+/* ── Edit dialog ─────────────────────────────────────────────────────────── */
+
+#edit-dialog article {
+  max-width: 640px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+#edit-dialog header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0;
+  border: none;
+  background: none;
+  margin-bottom: 1rem;
+}
+
+#edit-dialog header h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+#edit-dialog footer {
+  padding: 0;
+  border: none;
+  background: none;
+  margin-top: 0.5rem;
+}
+
+.edit-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.edit-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.edit-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+@media (max-width: 600px) {
+  .edit-grid-2,
+  .edit-grid-3,
+  .edit-grid-4 { grid-template-columns: 1fr 1fr; }
+}

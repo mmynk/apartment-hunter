@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apartment Hunter</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.classless.min.css" />
+  <link rel="stylesheet" href="panel.css" />
+</head>
+<body>
+  <header>
+    <span class="logo">🏠 Apartment Hunter</span>
+    <button id="btn-dashboard" class="secondary outline">Open Dashboard</button>
+  </header>
+
+  <main>
+    <form id="listing-form" novalidate>
+
+      <fieldset>
+        <legend>Listing</legend>
+        <label>
+          URL
+          <input type="url" name="url" placeholder="https://facebook.com/marketplace/item/…" />
+        </label>
+        <label>
+          Title
+          <input type="text" name="title" placeholder="e.g. 2BR Apartment in Fremont" />
+        </label>
+        <div class="grid-2">
+          <label>
+            Price ($/mo)
+            <input type="number" name="price" placeholder="2500" min="0" />
+          </label>
+          <label>
+            Sq ft
+            <input type="number" name="sqft" placeholder="850" min="0" />
+          </label>
+        </div>
+        <div class="grid-2">
+          <label>
+            Beds
+            <input type="number" name="beds" placeholder="2  (0 = Studio)" min="0" step="0.5" />
+          </label>
+          <label>
+            Baths
+            <input type="number" name="baths" placeholder="1" min="0" step="0.5" />
+          </label>
+        </div>
+        <label>
+          Address
+          <input type="text" name="address" placeholder="Fremont, Seattle, WA" />
+        </label>
+      </fieldset>
+
+      <fieldset id="fieldset-amenities">
+        <legend>Amenities</legend>
+        <div class="grid-3">
+          <label id="row-petPolicy">
+            Pets
+            <select name="petPolicy">
+              <option value="unknown">?</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+          <label id="row-laundry">
+            Laundry
+            <select name="laundry">
+              <option value="unknown">?</option>
+              <option value="in-unit">In-unit</option>
+              <option value="in-building">Building</option>
+              <option value="none">None</option>
+            </select>
+          </label>
+          <label id="row-parking">
+            Parking
+            <select name="parking">
+              <option value="unknown">?</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid-3">
+          <label id="row-pool">
+            Pool
+            <select name="pool">
+              <option value="unknown">?</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+          <label id="row-gym">
+            Gym
+            <select name="gym">
+              <option value="unknown">?</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+          <label id="row-balcony">
+            Balcony
+            <select name="balcony">
+              <option value="unknown">?</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid-3">
+          <label id="row-ac">
+            AC
+            <select name="ac">
+              <option value="unknown">?</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+          <label id="row-dishwasher">
+            Dishwasher
+            <select name="dishwasher">
+              <option value="unknown">?</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset id="fieldset-enrichment">
+        <legend>Enrichment <span class="hint">(optional, used for scoring)</span></legend>
+        <div class="grid-3">
+          <label>
+            G. Rating
+            <input type="number" name="rating" placeholder="4.2" min="0" max="5" step="0.1" />
+          </label>
+          <label>
+            Reviews
+            <input type="number" name="reviews" placeholder="120" min="0" />
+          </label>
+          <label>
+            Dist (mi)
+            <input type="number" name="distance" placeholder="2.5" min="0" step="0.1" />
+          </label>
+        </div>
+      </fieldset>
+
+      <label>
+        Notes
+        <textarea name="notes" rows="3" placeholder="Natural light, quiet street…"></textarea>
+      </label>
+
+      <div class="form-actions">
+        <button type="submit" id="btn-save">Save Listing</button>
+        <button type="button" id="btn-clear" class="secondary outline">Clear</button>
+      </div>
+    </form>
+
+    <p id="status-msg" aria-live="polite"></p>
+
+    <details id="settings-panel">
+      <summary>⚙ Settings</summary>
+      <fieldset class="settings-fields">
+        <legend>Show fields</legend>
+        <label class="checkbox-label">
+          <input type="checkbox" id="set-laundry" />
+          Laundry
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="set-petPolicy" />
+          Pet policy
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="set-parking" />
+          Parking
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="set-pool" />
+          Pool
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="set-gym" />
+          Gym
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="set-balcony" />
+          Balcony
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="set-ac" />
+          AC
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="set-dishwasher" />
+          Dishwasher
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="set-enrichment" />
+          Enrichment (rating, reviews, distance)
+        </label>
+      </fieldset>
+    </details>
+  </main>
+
+  <script type="module" src="panel.js"></script>
+</body>
+</html>

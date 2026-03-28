@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apartment Hunter</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <header class="container-fluid">
+    <div class="header-left">
+      <h1>🏠 Apartment Hunter</h1>
+      <span id="listing-count" class="muted"></span>
+    </div>
+    <div class="header-right">
+      <input type="search" id="search" placeholder="Search…" aria-label="Search listings" />
+      <div role="group">
+        <button id="btn-table-view" class="active outline">⊞ Table</button>
+        <button id="btn-card-view" class="outline">⊟ Cards</button>
+        <button id="btn-ai-view" class="outline">⚡ Analyze</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container-fluid">
+
+    <div id="empty-state" hidden>
+      <p>No listings saved yet.</p>
+      <p><small>Browse a Facebook Marketplace listing, click the extension icon, and fill in the form.</small></p>
+    </div>
+
+    <p id="no-results" hidden class="muted">No listings match your search.</p>
+
+    <div id="view-table">
+      <div class="table-wrap">
+        <table id="listings-table" role="grid">
+          <thead>
+            <tr>
+              <th data-sort="title">Title</th>
+              <th data-sort="price">Price</th>
+              <th data-sort="beds">Beds</th>
+              <th data-sort="baths">Baths</th>
+              <th data-sort="sqft">Sqft</th>
+              <th data-sort="address">Address</th>
+              <th class="col-petpolicy">Pets</th>
+              <th class="col-laundry">Laundry</th>
+              <th class="col-parking">Parking</th>
+              <th class="col-pool">Pool</th>
+              <th class="col-gym">Gym</th>
+              <th class="col-balcony">Balcony</th>
+              <th class="col-ac">AC</th>
+              <th class="col-dishwasher">Dishwasher</th>
+              <th class="col-enrichment" data-sort="rating">Rating</th>
+              <th class="col-enrichment" data-sort="distance">Dist</th>
+              <th data-sort="score">Score ↓</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="view-cards" hidden>
+      <div id="cards-container"></div>
+    </div>
+
+    <div id="view-ai" hidden>
+
+      <!-- Key setup (shown when no key is saved) -->
+      <div id="ai-setup">
+        <h2>Set up AI analysis</h2>
+        <p>Your key is stored locally in the extension and never leaves your browser.</p>
+        <div class="ai-setup-form">
+          <label>
+            Provider
+            <select id="ai-provider">
+              <option value="anthropic">Anthropic (Claude)</option>
+              <option value="openai">OpenAI (GPT-4o)</option>
+              <option value="gemini">Google (Gemini)</option>
+            </select>
+          </label>
+          <label>
+            API Key
+            <input type="password" id="ai-key-input" placeholder="Paste your API key…" autocomplete="off" />
+          </label>
+          <button id="btn-save-key">Save key</button>
+        </div>
+      </div>
+
+      <!-- Analysis panel (shown once key is set) -->
+      <div id="ai-main" hidden>
+        <div id="ai-columns">
+
+          <section id="ai-analysis-section">
+            <div class="ai-section-header">
+              <h2>Analysis</h2>
+              <div class="ai-header-actions">
+                <button id="btn-analyse">Analyse my listings</button>
+                <button id="btn-change-key" class="outline secondary">Change key</button>
+              </div>
+            </div>
+            <div id="ai-response" class="ai-output">
+              <p class="ai-placeholder">Click "Analyse my listings" to get a recommendation.</p>
+            </div>
+          </section>
+
+          <section id="ai-chat-section">
+            <h2>Ask a question</h2>
+            <div id="ai-history"></div>
+            <div class="ai-input-row">
+              <input type="text" id="ai-question" placeholder="e.g. Which ones have in-unit laundry under $2k?" />
+              <button id="btn-ask">Send</button>
+            </div>
+          </section>
+
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Edit listing dialog -->
+  <dialog id="edit-dialog">
+    <article>
+      <header>
+        <button aria-label="Close" rel="prev" id="btn-edit-close"></button>
+        <h3>Edit listing</h3>
+      </header>
+      <form id="edit-form" novalidate>
+        <div class="edit-grid-2">
+          <label>Title<input type="text" name="title" /></label>
+          <label>Address<input type="text" name="address" /></label>
+        </div>
+        <div class="edit-grid-4">
+          <label>Price ($/mo)<input type="number" name="price" min="0" /></label>
+          <label>Beds<input type="number" name="beds" min="0" step="0.5" placeholder="0 = Studio" /></label>
+          <label>Baths<input type="number" name="baths" min="0" step="0.5" /></label>
+          <label>Sq ft<input type="number" name="sqft" min="0" /></label>
+        </div>
+        <div class="edit-grid-4">
+          <label>Pets
+            <select name="petPolicy">
+              <option value="unknown">?</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+          <label>Laundry
+            <select name="laundry">
+              <option value="unknown">?</option>
+              <option value="in-unit">In-unit</option>
+              <option value="in-building">Building</option>
+              <option value="none">None</option>
+            </select>
+          </label>
+          <label>Parking
+            <select name="parking">
+              <option value="unknown">?</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+          <label>Pool
+            <select name="pool">
+              <option value="unknown">?</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+        </div>
+        <div class="edit-grid-4">
+          <label>Gym
+            <select name="gym">
+              <option value="unknown">?</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+          <label>Balcony
+            <select name="balcony">
+              <option value="unknown">?</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+          <label>AC
+            <select name="ac">
+              <option value="unknown">?</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+          <label>Dishwasher
+            <select name="dishwasher">
+              <option value="unknown">?</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+          </label>
+        </div>
+        <div class="edit-grid-3">
+          <label>G. Rating<input type="number" name="rating" min="0" max="5" step="0.1" /></label>
+          <label>Reviews<input type="number" name="reviews" min="0" /></label>
+          <label>Dist (mi)<input type="number" name="distance" min="0" step="0.1" /></label>
+        </div>
+        <label>Notes<textarea name="notes" rows="3"></textarea></label>
+        <footer>
+          <button type="submit">Save changes</button>
+        </footer>
+      </form>
+    </article>
+  </dialog>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
