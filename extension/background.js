@@ -3,6 +3,18 @@ chrome.action.onClicked.addListener((tab) => {
   chrome.sidePanel.open({ windowId: tab.windowId });
 });
 
+// Forward active-tab URL changes to the side panel
+chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
+  if (changeInfo.status !== 'complete' || !tab.active) return;
+  chrome.runtime.sendMessage({ type: 'TAB_URL_CHANGED', url: tab.url });
+});
+
+chrome.tabs.onActivated.addListener(({ tabId }) => {
+  chrome.tabs.get(tabId, (tab) => {
+    chrome.runtime.sendMessage({ type: 'TAB_URL_CHANGED', url: tab.url });
+  });
+});
+
 chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
   switch (msg.type) {
     case 'GET_TAB_URL': {

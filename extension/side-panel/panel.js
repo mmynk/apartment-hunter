@@ -164,4 +164,11 @@ document.getElementById('btn-dashboard').addEventListener('click', () => {
   chrome.runtime.sendMessage({ type: 'OPEN_DASHBOARD' });
 });
 
+// Live-update URL field when the user navigates or switches tabs
+chrome.runtime.onMessage.addListener((msg) => {
+  if (msg.type === 'TAB_URL_CHANGED') {
+    form.elements.url.value = msg.url ?? '';
+  }
+});
+
 init();
